@@ -1,0 +1,16 @@
+# Sample configuration for the Solace request/reply starter.
+# Copy the relevant keys into your application's own application.yml.
+requestreply:
+  enabled: true
+  # Replies route to "<prefix>/<hostname>/<uuid>" so they return to THIS instance.
+  reply-topic-prefix: "acme/replies"
+  reaper-sweep-interval-ms: 250
+  solace:
+    host: "tcp://localhost:55555"          # e.g. tcps://<cloud-host>:55443 for TLS
+    vpn: "default"
+    username: "default"
+    password: "changeme"
+    connect-retries: 1
+    reconnect-retries: 20                   # -1 for infinite
+    reconnect-retry-wait-ms: 3000
+    reapply-subscriptions: true             # re-add reply subscription after reconnect

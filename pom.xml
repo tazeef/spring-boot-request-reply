@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.4</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>solace-request-reply-starter</artifactId>
+    <version>0.1.0</version>
+    <name>Solace Request-Reply Starter</name>
+    <description>A synchronous-style request/reply framework over Solace JCSMP for Spring Boot,
+        with in-memory correlation, hostname-based reply routing, timeout reaping,
+        reconnect and credential-change recovery, and a CompletableFuture API.</description>
+
+    <properties>
+        <!-- Target Java 21 bytecode even though the toolchain JDK may be newer (e.g. 26). -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <sol-jcsmp.version>10.25.1</sol-jcsmp.version>
+    </properties>
+
+    <dependencies>
+        <!-- Spring Boot core + auto-configuration support (no web/context proxying required at test time). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot</artifactId>
+        </dependency>
+
+        <!-- Solace messaging (JCSMP). -->
+        <dependency>
+            <groupId>com.solacesystems</groupId>
+            <artifactId>sol-jcsmp</artifactId>
+            <version>${sol-jcsmp.version}</version>
+        </dependency>
+
+        <!-- Logging facade (version managed by the Spring Boot parent). -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+
+        <!-- Optional config-processor for IDE metadata on @ConfigurationProperties. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Tests: pure JUnit 5 only. No Spring context / Mockito / ByteBuddy,
+             so the suite runs cleanly on very new JDKs. -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
