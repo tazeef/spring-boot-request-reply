@@ -1,10 +1,7 @@
 # Solace Request-Reply Starter
 
 A small Spring Boot framework that layers a **synchronous-style request/reply** pattern
-over **Solace PubSub+ (JCSMP)** — the same idea as
-[`solacecommunity/spring-cloud-stream-request-reply`](https://github.com/solacecommunity/spring-cloud-stream-request-reply),
-rebuilt from scratch with the resilience improvements called out when reviewing that
-project.
+over **Solace PubSub+ (JCSMP)** 
 
 You send a request to a topic and get back a `CompletableFuture` that completes with the
 correlated reply — the framework handles correlation IDs, a per-instance reply topic,
